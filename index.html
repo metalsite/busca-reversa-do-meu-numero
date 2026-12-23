@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Busca Reversa do Meu Número — onde seu telefone aparece na internet</title>
+<meta name="description" content="Autoauditoria de privacidade: gere as variantes do seu número e verifique, em um clique, onde ele aparece publicamente — buscadores, GitHub, redes sociais, sites de spam e mensageiros." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a0a0c; --bg2:#101013; --card:#151518; --card2:#1b1b1f;
+    --line:#2a2a30; --line-soft:#222227;
+    --text:#f2f0ec; --muted:#a7a49c; --faint:#76736c;
+    --red:#e10600; --red-dark:#8f0400; --red-soft:rgba(225,6,0,.12);
+    --green:#3fae6a; --green-soft:rgba(63,174,106,.14);
+    --amber:#e0a100; --amber-soft:rgba(224,161,0,.14);
+    --radius:14px;
+    --font:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --cond:"Barlow Condensed","Barlow",system-ui,sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer}
+  a{color:#ff5a52}
+  :focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(560px 300px at 85% -60px,rgba(225,6,0,.28),transparent 65%),
+      linear-gradient(180deg,#141013 0%,var(--bg) 100%);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.018) 46px 47px);
+  }
+  .hero-inner{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:40px 16px 30px}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-family:var(--cond);
+    font-size:15px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#ff6b64;
+  }
+  .kicker::before{content:"";width:26px;height:3px;background:var(--red);display:inline-block}
+  h1{
+    font-family:var(--cond);font-weight:700;text-transform:uppercase;
+    font-size:clamp(42px,9vw,72px);line-height:.98;margin:12px 0 14px;letter-spacing:.01em;
+  }
+  h1 .red{color:var(--red)}
+  .hero p.lead{margin:0;max-width:620px;color:var(--muted);font-size:17px}
+  .hero p.lead strong{color:var(--text);font-weight:600}
+
+  /* ---------- aviso / privacidade ---------- */
+  .notice{
+    display:flex;gap:12px;margin-top:24px;padding:14px 16px;border-radius:var(--radius);
+    background:var(--red-soft);border:1px solid rgba(225,6,0,.45);
+  }
+  .notice svg{flex:0 0 auto;margin-top:2px}
+  .notice p{margin:0;font-size:14.5px;color:#f3d9d7}
+  .notice strong{color:#fff}
+
+  /* ---------- formulário ---------- */
+  .panel{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:20px;margin-top:22px;
+  }
+  .panel h2,.section-title{
+    font-family:var(--cond);font-size:28px;font-weight:600;text-transform:uppercase;
+    letter-spacing:.04em;margin:0 0 4px;line-height:1.1;
+  }
+  .panel .sub{color:var(--muted);font-size:14.5px;margin:0 0 16px}
+  label.field{display:block;margin-bottom:14px}
+  label.field span{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+  label.field span small{color:var(--faint);font-weight:400}
+  input[type="tel"],input[type="text"]{
+    width:100%;min-height:54px;padding:12px 14px;border-radius:10px;
+    background:var(--bg2);border:1px solid var(--line);color:var(--text);
+    font-size:19px;font-family:var(--mono);letter-spacing:.02em;
+  }
+  input[type="text"]{font-family:var(--font);font-size:16px}
+  input::placeholder{color:#55534e}
+  input[aria-invalid="true"]{border-color:var(--red)}
+  .hint{font-size:13.5px;color:var(--faint);margin:6px 0 0}
+  .hint.error{color:#ff7a73}
+  .hint.ok{color:#7cc79a}
+  .form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);
+    background:var(--card2);color:var(--text);font-weight:600;font-size:15px;text-decoration:none;
+    transition:background .15s,border-color .15s,transform .05s;
+  }
+  .btn:hover{border-color:#3d3d45;background:#202025}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--red);border-color:var(--red-dark);color:#fff}
+  .btn.primary:hover{background:#f50a02}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .btn.small{min-height:44px;padding:8px 14px;font-size:14px}
+
+  /* ---------- resultados ---------- */
+  #results{display:none}
+  #results.visible{display:block}
+  .section{margin-top:36px}
+  .section-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .section-head .num{
+    font-family:var(--cond);font-weight:700;font-size:20px;color:var(--red);
+    border:1px solid rgba(225,6,0,.5);border-radius:8px;padding:0 9px;line-height:1.5;
+  }
+  .section-desc{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:680px}
+
+  .variants{display:grid;grid-template-columns:1fr;gap:8px}
+  @media(min-width:640px){.variants{grid-template-columns:1fr 1fr}}
+  .variant{
+    display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;
+    background:var(--card);border:1px solid var(--line-soft);min-height:56px;
+  }
+  .variant .vtext{flex:1;min-width:0}
+  .variant .vlabel{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600}
+  .variant .vvalue{font-family:var(--mono);font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .copy-btn{
+    flex:0 0 auto;width:44px;height:44px;display:grid;place-items:center;border-radius:9px;
+    background:var(--card2);border:1px solid var(--line);color:var(--muted);
+  }
+  .copy-btn:hover{color:var(--text);border-color:#3d3d45}
+  .copy-btn.copied{color:var(--green);border-color:var(--green)}
+
+  /* ---------- medidor ---------- */
+  .meter-card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:20px;
+  }
+  .meter-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .meter-label{font-family:var(--cond);text-transform:uppercase;letter-spacing:.12em;font-size:15px;color:var(--muted);font-weight:600}
+  .meter-level{font-family:var(--cond);font-size:40px;font-weight:700;line-height:1;text-transform:uppercase}
+  .meter-pct{font-family:var(--cond);font-size:40px;font-weight:700;line-height:1;color:var(--faint)}
+  .meter-bar{height:14px;border-radius:99px;background:#232328;overflow:hidden;margin:14px 0 10px;border:1px solid var(--line-soft)}
+  .meter-fill{height:100%;width:0%;border-radius:99px;background:var(--green);transition:width .45s ease,background .3s}
+  .meter-counts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--muted)}
+  .meter-counts b{color:var(--text)}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:6px;vertical-align:1px}
+  .dot.found{background:var(--red)} .dot.notfound{background:var(--green)} .dot.pending{background:#55534e}
+  .meter-note{font-size:13.5px;color:var(--faint);margin:10px 0 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+  /* ---------- categorias / fontes ---------- */
+  .category{margin-top:30px}
+  .category-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .category-head svg{color:var(--red);flex:0 0 auto}
+  .category-head h3{
+    font-family:var(--cond);font-size:24px;font-weight:600;text-transform:uppercase;
+    letter-spacing:.04em;margin:0;
+  }
+  .category-desc{color:var(--muted);font-size:14px;margin:0 0 12px 34px}
+  .source{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:14px 16px;margin-bottom:10px;
+  }
+  .source.found{border-color:rgba(225,6,0,.55)}
+  .source.notfound{border-color:rgba(63,174,106,.4)}
+  .source-main{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .source-text{flex:1;min-width:200px}
+  .source-name{font-weight:700;font-size:16.5px;line-height:1.3}
+  .source-desc{color:var(--muted);font-size:14px;margin:2px 0 0}
+  .source-query{
+    font-family:var(--mono);font-size:12.5px;color:var(--faint);margin-top:8px;
+    word-break:break-all;background:var(--bg2);border:1px solid var(--line-soft);
+    border-radius:8px;padding:7px 10px;
+  }
+  .open-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 16px;
+    border-radius:10px;background:var(--red);color:#fff;font-weight:700;font-size:14.5px;
+    text-decoration:none;border:1px solid var(--red-dark);white-space:nowrap;
+  }
+  .open-btn:hover{background:#f50a02}
+  .checklist{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .checklist .cl-label{font-size:13px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
+  .seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg button{
+    min-height:44px;padding:8px 14px;background:transparent;border:0;color:var(--muted);
+    font-size:14px;font-weight:600;border-right:1px solid var(--line-soft);
+  }
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"][data-status="pending"]{background:#2c2c32;color:var(--text)}
+  .seg button[aria-pressed="true"][data-status="found"]{background:var(--red);color:#fff}
+  .seg button[aria-pressed="true"][data-status="notfound"]{background:var(--green);color:#fff}
+  @media(max-width:560px){
+    .seg{width:100%}
+    .seg button{flex:1;padding:8px 6px}
+    .open-btn{width:100%;justify-content:center}
+    .category-desc{margin-left:0}
+  }
+
+  /* ---------- guia de remoção ---------- */
+  details.guide{
+    background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
+    margin-bottom:10px;overflow:hidden;
+  }
+  details.guide summary{
+    list-style:none;cursor:pointer;min-height:52px;display:flex;align-items:center;gap:10px;
+    padding:13px 16px;font-weight:700;font-size:16px;
+  }
+  details.guide summary::-webkit-details-marker{display:none}
+  details.guide summary .chev{margin-left:auto;color:var(--faint);transition:transform .2s;flex:0 0 auto}
+  details.guide[open] summary .chev{transform:rotate(180deg)}
+  details.guide .guide-body{padding:0 16px 16px;color:var(--muted);font-size:15px}
+  details.guide .guide-body p{margin:0 0 10px}
+  details.guide .guide-body ul{margin:0 0 10px;padding-left:20px}
+  details.guide .guide-body li{margin-bottom:6px}
+  details.guide .guide-body strong{color:var(--text)}
+
+  .tips{display:grid;gap:10px}
+  @media(min-width:640px){.tips{grid-template-columns:1fr 1fr}}
+  .tip{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:16px}
+  .tip h4{margin:0 0 6px;font-size:16px}
+  .tip p{margin:0;color:var(--muted);font-size:14.5px}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line-soft);color:var(--faint);font-size:13.5px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);background:#232328;color:var(--text);
+    border:1px solid var(--line);border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .meter-fill,.toast,details.guide summary .chev{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="kicker">Autoauditoria de privacidade</span>
+    <h1>Onde seu número<br/>aparece <span class="red">na internet?</span></h1>
+    <p class="lead">Digite o seu telefone e a ferramenta monta, na hora, as <strong>variantes de formato</strong> e as <strong>buscas públicas</strong> que qualquer pessoa faria para encontrar esse número — buscadores, GitHub, redes sociais, sites de spam e mensageiros. Você abre cada busca, marca o que achou e recebe um <strong>medidor de exposição</strong>.</p>
+    <div class="notice" role="note">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <p><strong>Use apenas com o seu próprio número</strong> (ou com consentimento de quem é dono dele). Nada do que você digita é enviado ou guardado: tudo acontece no seu navegador, e o número só sai daqui quando <strong>você</strong> clica num link de busca externa.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="panel" aria-labelledby="form-title">
+    <h2 id="form-title">Seu número</h2>
+    <p class="sub">Aceita com ou sem +55, espaços, parênteses e hífen. As buscas são geradas automaticamente ao digitar.</p>
+    <label class="field">
+      <span>DDD + número</span>
+      <input type="tel" id="phone" inputmode="tel" autocomplete="off" placeholder="(DD) 9XXXX-XXXX" aria-describedby="phone-hint" />
+    </label>
+    <p class="hint" id="phone-hint" aria-live="polite">Exemplo de formato: (11) 98765-4321, +55 11 98765-4321 ou só os dígitos.</p>
+    <label class="field" style="margin-top:16px">
+      <span>Seu nome ou apelido <small>(opcional — entra numa busca combinada número + nome)</small></span>
+      <input type="text" id="name" autocomplete="off" placeholder="Como você aparece na internet" />
+    </label>
+    <div class="form-actions">
+      <button type="button" class="btn primary" id="generate" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        Ver as buscas
+      </button>
+      <button type="button" class="btn" id="clear">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+        Limpar tudo
+      </button>
+    </div>
+  </section>
+
+  <div id="results">
+    <section class="section" aria-labelledby="variants-title">
+      <div class="section-head"><span class="num">1</span><h2 class="section-title" id="variants-title">Variantes do número</h2></div>
+      <p class="section-desc">Quem publica um telefone escolhe um formato — e cada formato é uma busca diferente. Estas são as formas que o seu número pode assumir na web. Toque no ícone para copiar qualquer uma.</p>
+      <div class="variants" id="variants"></div>
+    </section>
+
+    <section class="section" aria-labelledby="meter-title">
+      <div class="section-head"><span class="num">2</span><h2 class="section-title" id="meter-title">Medidor de exposição</h2></div>
+      <p class="section-desc">Abra as buscas da etapa 3 e marque cada fonte: <strong>achei</strong>, <strong>não achei</strong> ou deixe em <strong>não verifiquei</strong>. O medidor é calculado só sobre o que você já verificou.</p>
+      <div class="meter-card">
+        <div class="meter-top">
+          <div>
+            <div class="meter-label">Exposição encontrada</div>
+            <div class="meter-level" id="meter-level" aria-live="polite">Sem verificação</div>
+          </div>
+          <div class="meter-pct" id="meter-pct">—</div>
+        </div>
+        <div class="meter-bar" role="progressbar" aria-label="Percentual de fontes verificadas onde o número foi encontrado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter-bar">
+          <div class="meter-fill" id="meter-fill"></div>
+        </div>
+        <div class="meter-counts" id="meter-counts"></div>
+        <p class="meter-note">Resultado vazio é boa notícia: significa que aquela fonte não expõe seu número publicamente. O checklist fica só nesta sessão — fechar a página apaga tudo.</p>
+        <div class="actions">
+          <button type="button" class="btn small" id="copy-all">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar todas as consultas
+          </button>
+          <button type="button" class="btn small" id="export">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            Exportar relatório (.txt)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="sources-title">
+      <div class="section-head"><span class="num">3</span><h2 class="section-title" id="sources-title">Buscas públicas, fonte a fonte</h2></div>
+      <p class="section-desc">Cada botão abre a busca já montada, numa aba nova. A consulta exata aparece embaixo de cada fonte, para você saber o que está sendo procurado.</p>
+      <div id="categories"></div>
+    </section>
+  </div>
+
+  <section class="section" aria-labelledby="guide-title">
+    <div class="section-head"><span class="num">4</span><h2 class="section-title" id="guide-title">Achou? Como reduzir a exposição</h2></div>
+    <p class="section-desc">Encontrar o número em algum lugar não é o fim — quase tudo tem caminho de remoção ou de trava de privacidade. Comece pelo que você marcou como “achei”.</p>
+
+    <details class="guide">
+      <summary>Remover do Google (resultados sobre você)
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="guide-body">
+        <p>O Google permite pedir a remoção de resultados que mostram seu telefone, e-mail ou endereço. Isso tira o resultado da busca — a página original continua existindo até o site apagar, então vale atacar as duas frentes.</p>
+        <ul>
+          <li>Use a ferramenta <strong>“Resultados sobre você”</strong> da sua Conta Google: ela monitora se seus dados aparecem e avisa quando surge algo novo — <a href="https://myactivity.google.com/results-about-you" target="_blank" rel="noopener noreferrer">myactivity.google.com/results-about-you</a>.</li>
+          <li>Num resultado específico, toque nos três pontos ao lado dele e escolha <strong>Remover resultado → mostra minhas informações pessoais → Dados de contato</strong>.</li>
+          <li>Guia oficial completo: <a href="https://support.google.com/websearch/answer/12719076?hl=pt-BR" target="_blank" rel="noopener noreferrer">Encontrar e remover informações pessoais nos resultados da Pesquisa Google</a>.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Sair do Truecaller e de sites de identificação
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="guide-body">
+        <p>Apps identificadores aprendem seu nome pela agenda de quem usa o app — você pode nunca ter instalado nada e mesmo assim estar lá.</p>
+        <ul>
+          <li><strong>Truecaller:</strong> se você usa ou já usou o app, desative a conta antes (Configurações → Centro de Privacidade). Depois peça a remoção em <a href="https://www.truecaller.com/unlisting" target="_blank" rel="noopener noreferrer">truecaller.com/unlisting</a>, informando o número com +55. A remoção pode levar até 24 horas e, segundo o próprio Truecaller, não pode ser desfeita.</li>
+          <li><strong>tellows e similares:</strong> a página do número mostra avaliações e comentários de outras pessoas. Se houver nome ou dado seu publicado por terceiros, procure o canal de contato/privacidade do site e peça a exclusão citando a LGPD.</li>
+          <li>Desconfie de qualquer site que cobre para “revelar o dono” de um celular na hora: nome completo, CPF e endereço do titular não são dados públicos, e promessa desse tipo costuma ser golpe.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Travar WhatsApp e Telegram
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="guide-body">
+        <p>Quem tem seu número consegue ver o que seu perfil mostra. Ajuste para só quem está na sua agenda enxergar você:</p>
+        <ul>
+          <li><strong>WhatsApp:</strong> Configurações → Privacidade → foto do perfil, recado, visto por último e status em <strong>“Meus contatos”</strong> (ou “Ninguém”). Em Grupos, escolha “Meus contatos” para não ser adicionado por estranhos. Ative também a confirmação em duas etapas.</li>
+          <li><strong>Telegram:</strong> Configurações → Privacidade e Segurança → Número de telefone em <strong>“Ninguém”</strong>, e use um nome de usuário (@) para conversar sem expor o número.</li>
+          <li>Evite publicar link wa.me com seu número em anúncios e redes abertas — ele vira porta de entrada para spam e golpe.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>Redes sociais e código público
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="guide-body">
+        <ul>
+          <li><strong>Instagram/Facebook:</strong> tire o telefone da bio e dos campos públicos do perfil, e revise a sincronização de contatos — ela ajuda a rede a sugerir seu perfil para quem tem seu número.</li>
+          <li><strong>GitHub e código:</strong> se o número vazou num repositório, apagar a linha não basta — ele continua no histórico de commits. É preciso reescrever o histórico (ou tornar o repositório privado) e considerar o número exposto. Para o futuro: dados pessoais fora do código, sempre.</li>
+          <li><strong>Anúncios e classificados antigos:</strong> apague ou edite publicações com o número; depois peça a remoção do resultado no Google (primeiro item deste guia).</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="guide">
+      <summary>LGPD: pedir exclusão e bloquear telemarketing
+        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="guide-body">
+        <ul>
+          <li>A <strong>LGPD</strong> garante pedir a eliminação dos seus dados pessoais a empresas e sites que os tratam. Procure o canal do encarregado de dados (DPO) ou a política de privacidade do site, faça o pedido por escrito e guarde o protocolo. Se negarem sem justificativa, dá para reclamar à ANPD.</li>
+          <li>Para parar ligações de telemarketing das operadoras e bancos participantes, cadastre o número no <strong>Não Me Perturbe</strong>: <a href="https://www.naomeperturbe.com.br/" target="_blank" rel="noopener noreferrer">naomeperturbe.com.br</a>.</li>
+          <li>Repita esta auditoria de tempos em tempos — exposição nova aparece quando você menos espera (um cadastro, um anúncio, a agenda de alguém).</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="section" aria-labelledby="tips-title">
+    <div class="section-head"><h2 class="section-title" id="tips-title">Como ler os resultados</h2></div>
+    <div class="tips">
+      <div class="tip">
+        <h4>Busca vazia é o melhor resultado</h4>
+        <p>Se os buscadores não retornam nada nas variantes exatas (entre aspas), seu número não está indexado publicamente naquela forma. É o cenário ideal.</p>
+      </div>
+      <div class="tip">
+        <h4>Nem todo “achei” é vazamento</h4>
+        <p>Se você vende algo, atende clientes ou divulga o número de propósito, aparecer é esperado. O medidor mede exposição, não culpa — quem decide o que incomoda é você.</p>
+      </div>
+      <div class="tip">
+        <h4>WhatsApp e Telegram sempre “existem”</h4>
+        <p>O link wa.me abre conversa para qualquer número com WhatsApp, e o t.me/+número mostra o perfil se houver conta. O que importa é o que um estranho vê: foto, nome e recado.</p>
+      </div>
+      <div class="tip">
+        <h4>O que esta ferramenta não faz</h4>
+        <p>Ela não consulta operadora, não revela titular, CPF ou endereço, e não acessa nenhuma base fechada. Só monta as buscas públicas que qualquer pessoa faria — para você ver o que os outros veem.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Ferramenta de autoauditoria: nenhum número é embutido, enviado ou armazenado por esta página. As buscas abrem nos serviços de cada fonte, sujeitos às regras deles. Use somente com o seu número ou com consentimento do titular.
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var phoneInput = document.getElementById("phone");
+  var nameInput  = document.getElementById("name");
+  var hint       = document.getElementById("phone-hint");
+  var results    = document.getElementById("results");
+  var generateBtn= document.getElementById("generate");
+  var toastEl    = document.getElementById("toast");
+  var toastTimer = null;
+
+  var current = null;        // {ddd, sub, subFmt, mobile, digits, variants, categories}
+  var status  = {};          // sourceId -> "pending" | "found" | "notfound"
+
+  /* ---------------- utilidades ---------------- */
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 2600);
+  }
+  function copyText(text, okMsg){
+    function done(){ toast(okMsg || "Copiado."); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch(e){ toast("Não consegui copiar automaticamente."); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- parsing do número ---------------- */
+  function parsePhone(raw){
+    var d = String(raw || "").replace(/\D/g, "");
+    if (!d) return { error: "empty" };
+    if (d.indexOf("0055") === 0) d = d.slice(4);
+    else if (d.indexOf("55") === 0 && (d.length === 12 || d.length === 13)) d = d.slice(2);
+    else if (d.charAt(0) === "0" && (d.length === 11 || d.length === 12)) d = d.slice(1);
+    if (d.length !== 10 && d.length !== 11) return { error: "length" };
+    var ddd = d.slice(0, 2), sub = d.slice(2);
+    if (parseInt(ddd, 10) < 11 || ddd.charAt(1) === "0") return { error: "ddd" };
+    var mobile = (d.length === 11);
+    if (mobile && sub.charAt(0) !== "9") return { error: "mobile" };
+    var subFmt = mobile ? sub.slice(0,5) + "-" + sub.slice(5)
+                        : sub.slice(0,4) + "-" + sub.slice(4);
+    return { ddd: ddd, sub: sub, subFmt: subFmt, mobile: mobile, digits: d };
+  }
+
+  function buildVariants(p){
+    var intl = "+55 " + p.ddd + " " + p.subFmt;
+    var spaced = p.mobile
+      ? p.ddd + " " + p.sub.charAt(0) + " " + p.sub.slice(1,5) + " " + p.sub.slice(5)
+      : p.ddd + " " + p.sub.slice(0,4) + " " + p.sub.slice(4);
+    return [
+      { label: "Internacional",        value: intl },
+      { label: "Internacional compacto", value: "+55" + p.digits },
+      { label: "Só dígitos, com país", value: "55" + p.digits },
+      { label: "Nacional formatado",   value: "(" + p.ddd + ") " + p.subFmt },
+      { label: "DDD + número",         value: p.ddd + " " + p.subFmt },
+      { label: "Só dígitos, com DDD",  value: p.digits },
+      { label: "Com zero (0 + DDD)",   value: "0" + p.digits },
+      { label: "Espaçado",             value: spaced },
+      { label: "Sem DDD, formatado",   value: p.subFmt },
+      { label: "Sem DDD, só dígitos",  value: p.sub }
+    ];
+  }
+
+  /* ---------------- fontes ---------------- */
+  function buildCategories(p, name){
+    var q = encodeURIComponent;
+    var national = "(" + p.ddd + ") " + p.subFmt;
+    var intl = "+55 " + p.ddd + " " + p.subFmt;
+    var orQuery = '"' + national + '" OR "' + intl + '" OR "55' + p.digits + '" OR "' + p.digits + '"';
+    var siteQuery = function(domain){
+      return "site:" + domain + ' ("' + national + '" OR "' + p.digits + '" OR "55' + p.digits + '")';
+    };
+    var google = function(query){ return "https://www.google.com/search?q=" + q(query); };
+
+    var buscadores = [
+      { id:"google-or", name:"Google — todas as variantes",
+        desc:"Busca exata (entre aspas) dos quatro formatos principais de uma vez. Comece por aqui.",
+        query: orQuery, url: google(orQuery) },
+      { id:"google-national", name:"Google — formato nacional",
+        desc:"Só o formato (“" + national + "”), o mais usado em anúncios e sites brasileiros.",
+        query: '"' + national + '"', url: google('"' + national + '"') },
+      { id:"google-digits", name:"Google — só dígitos",
+        desc:"O número colado, sem espaços nem hífen — como aparece em links e cadastros.",
+        query: '"' + p.digits + '" OR "55' + p.digits + '"',
+        url: google('"' + p.digits + '" OR "55' + p.digits + '"') },
+      { id:"bing-or", name:"Bing — todas as variantes",
+        desc:"O índice do Bing é diferente do Google; vale conferir os dois.",
+        query: orQuery, url: "https://www.bing.com/search?q=" + q(orQuery) },
+      { id:"ddg-or", name:"DuckDuckGo — todas as variantes",
+        desc:"Buscador focado em privacidade, com índice próprio.",
+        query: orQuery, url: "https://duckduckgo.com/?q=" + q(orQuery) },
+      { id:"brave-or", name:"Brave Search — todas as variantes",
+        desc:"Índice independente; às vezes acha o que os outros não mostram.",
+        query: orQuery, url: "https://search.brave.com/search?q=" + q(orQuery) }
+    ];
+    if (name){
+      var nameQuery = '("' + national + '" OR "' + p.digits + '") "' + name + '"';
+      buscadores.push({ id:"google-name", name:"Google — número + seu nome",
+        desc:"Cruza o número com o nome/apelido que você informou. É a busca que liga o número à sua identidade.",
+        query: nameQuery, url: google(nameQuery) });
+    }
+
+    var iconSearch = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>';
+    var iconCode = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>';
+    var iconUsers = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    var iconShield = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></svg>';
+    var iconChat = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+
+    return [
+      { id:"buscadores", title:"Buscadores web", icon:iconSearch,
+        desc:"Busca exata entre aspas: só retorna páginas que contêm o número naquele formato.",
+        sources: buscadores },
+      { id:"codigo", title:"Código e desenvolvedores", icon:iconCode,
+        desc:"Número vazado em repositório público fica pesquisável para sempre — inclusive no histórico.",
+        sources: [
+          { id:"github-code-digits", name:"GitHub — busca em código (dígitos)",
+            desc:"Procura o número colado em todo o código público do GitHub. Pode pedir login para ver resultados de código.",
+            query:'"' + p.digits + '" OR "55' + p.digits + '"',
+            url:"https://github.com/search?q=" + q('"' + p.digits + '" OR "55' + p.digits + '"') + "&type=code" },
+          { id:"github-code-national", name:"GitHub — busca em código (formatado)",
+            desc:"O mesmo, no formato nacional — como alguém escreveria num README ou página de contato.",
+            query:'"' + national + '"',
+            url:"https://github.com/search?q=" + q('"' + national + '"') + "&type=code" },
+          { id:"google-github", name:"Google — dentro do GitHub",
+            desc:"Perfis, READMEs e páginas do GitHub indexados pelo Google.",
+            query: siteQuery("github.com"), url: google(siteQuery("github.com")) },
+          { id:"google-gist", name:"Google — dentro do Gist",
+            desc:"Trechos compartilhados publicamente no Gist.",
+            query: siteQuery("gist.github.com"), url: google(siteQuery("gist.github.com")) },
+          { id:"google-gitlab", name:"Google — dentro do GitLab",
+            desc:"Projetos públicos hospedados no GitLab.",
+            query: siteQuery("gitlab.com"), url: google(siteQuery("gitlab.com")) }
+        ]},
+      { id:"sociais", title:"Redes sociais", icon:iconUsers,
+        desc:"Busca dentro de cada rede via Google (site:), porque a busca interna delas costuma exigir login.",
+        sources: [
+          { id:"social-instagram", name:"Instagram", desc:"Posts, bios e páginas públicas com o número.",
+            query: siteQuery("instagram.com"), url: google(siteQuery("instagram.com")) },
+          { id:"social-facebook", name:"Facebook", desc:"Posts, páginas e grupos públicos com o número.",
+            query: siteQuery("facebook.com"), url: google(siteQuery("facebook.com")) },
+          { id:"social-x", name:"X (Twitter)", desc:"Posts públicos contendo o número.",
+            query: siteQuery("x.com"), url: google(siteQuery("x.com")) },
+          { id:"social-tiktok", name:"TikTok", desc:"Descrições e perfis públicos com o número.",
+            query: siteQuery("tiktok.com"), url: google(siteQuery("tiktok.com")) },
+          { id:"social-linkedin", name:"LinkedIn", desc:"Perfis e páginas profissionais com o número exposto.",
+            query: siteQuery("linkedin.com"), url: google(siteQuery("linkedin.com")) },
+          { id:"social-youtube", name:"YouTube", desc:"Descrições de vídeos e canais com o número.",
+            query: siteQuery("youtube.com"), url: google(siteQuery("youtube.com")) }
+        ]},
+      { id:"spam", title:"Identificação de chamadas e spam", icon:iconShield,
+        desc:"Sites brasileiros onde outras pessoas avaliam e comentam números. Se o seu está lá, alguém já o registrou ou denunciou.",
+        sources: [
+          { id:"tellows", name:"tellows — página do número",
+            desc:"Abre direto a ficha do número: nota de risco, comentários e quantas vezes foi pesquisado.",
+            query:"tellows.com.br/num/0" + p.digits,
+            url:"https://www.tellows.com.br/num/0" + p.digits },
+          { id:"truecaller", name:"Truecaller — menções públicas",
+            desc:"Páginas do Truecaller indexadas com o seu número. A consulta completa no site pode pedir login.",
+            query: siteQuery("truecaller.com"), url: google(siteQuery("truecaller.com")) },
+          { id:"telelistas", name:"Telelistas",
+            desc:"Lista telefônica online: assinantes e empresas cadastrados com o número.",
+            query: siteQuery("telelistas.net"), url: google(siteQuery("telelistas.net")) },
+          { id:"reclameaqui", name:"Reclame Aqui",
+            desc:"Reclamações públicas que citam o número — comum quando ele é de empresa ou foi usado em cobrança.",
+            query: siteQuery("reclameaqui.com.br"), url: google(siteQuery("reclameaqui.com.br")) },
+          { id:"qualempresa", name:"Qual Empresa Me Ligou (Anatel)",
+            desc:"Base da Anatel que liga números a empresas de telemarketing.",
+            query: siteQuery("qualempresameligou.com.br"), url: google(siteQuery("qualempresameligou.com.br")) },
+          { id:"spam-mentions", name:"Denúncias de spam e golpe",
+            desc:"Menções ao número junto de palavras como spam, telemarketing, cobrança ou golpe.",
+            query:'"' + p.digits + '" (spam OR telemarketing OR golpe OR cobrança)',
+            url: google('"' + p.digits + '" (spam OR telemarketing OR golpe OR cobrança)') }
+        ]},
+      { id:"mensageiros", title:"Mensageiros", icon:iconChat,
+        desc:"O que um estranho com seu número enxerga. Não precisa enviar mensagem nenhuma — só olhar o perfil.",
+        sources: [
+          { id:"whatsapp", name:"WhatsApp — perfil pelo link wa.me",
+            desc:"Abre a tela de conversa com o seu número: veja se foto, nome e recado aparecem para quem não te tem na agenda.",
+            query:"wa.me/55" + p.digits, url:"https://wa.me/55" + p.digits },
+          { id:"whatsapp-links", name:"Links wa.me publicados na web",
+            desc:"Páginas que publicaram um link direto para o seu WhatsApp.",
+            query:'site:wa.me "55' + p.digits + '"', url: google('site:wa.me "55' + p.digits + '"') },
+          { id:"telegram", name:"Telegram — perfil pelo número",
+            desc:"Abre o perfil associado ao número, se houver conta. Veja o que está visível para estranhos.",
+            query:"t.me/+55" + p.digits, url:"https://t.me/+55" + p.digits },
+          { id:"telegram-links", name:"Menções no Telegram público",
+            desc:"Canais e grupos públicos indexados que citam o número.",
+            query: siteQuery("t.me"), url: google(siteQuery("t.me")) }
+        ]}
+    ];
+  }
+
+  /* ---------------- renderização ---------------- */
+  var copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+  var extIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
+
+  function renderVariants(){
+    var box = document.getElementById("variants");
+    box.innerHTML = current.variants.map(function(v, i){
+      return '<div class="variant"><div class="vtext">' +
+        '<div class="vlabel">' + esc(v.label) + '</div>' +
+        '<div class="vvalue">' + esc(v.value) + '</div></div>' +
+        '<button type="button" class="copy-btn" data-copy-variant="' + i + '" aria-label="Copiar variante ' + esc(v.label) + ': ' + esc(v.value) + '">' + copyIcon + '</button></div>';
+    }).join("");
+  }
+
+  function renderCategories(){
+    var box = document.getElementById("categories");
+    box.innerHTML = current.categories.map(function(cat){
+      var sources = cat.sources.map(function(s){
+        var st = status[s.id] || "pending";
+        function segBtn(val, label){
+          return '<button type="button" data-source="' + s.id + '" data-status="' + val + '" aria-pressed="' + (st === val) + '">' + label + '</button>';
+        }
+        return '<article class="source' + (st !== "pending" ? " " + st : "") + '" id="src-' + s.id + '">' +
+          '<div class="source-main"><div class="source-text">' +
+            '<div class="source-name">' + esc(s.name) + '</div>' +
+            '<p class="source-desc">' + esc(s.desc) + '</p>' +
+          '</div>' +
+          '<a class="open-btn" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Abrir busca ' + extIcon + '</a></div>' +
+          '<div class="source-query">' + esc(s.query) + '</div>' +
+          '<div class="checklist"><span class="cl-label">Resultado</span>' +
+            '<div class="seg" role="group" aria-label="Marcar resultado de ' + esc(s.name) + '">' +
+              segBtn("pending", "Não verifiquei") + segBtn("found", "Achei") + segBtn("notfound", "Não achei") +
+            '</div></div></article>';
+      }).join("");
+      return '<div class="category"><div class="category-head">' + cat.icon +
+        '<h3>' + esc(cat.title) + '</h3></div>' +
+        '<p class="category-desc">' + esc(cat.desc) + '</p>' + sources + '</div>';
+    }).join("");
+  }
+
+  function allSources(){
+    var list = [];
+    current.categories.forEach(function(cat){
+      cat.sources.forEach(function(s){ list.push({ cat: cat.title, source: s }); });
+    });
+    return list;
+  }
+
+  function updateMeter(){
+    var list = allSources();
+    var found = 0, notfound = 0;
+    list.forEach(function(item){
+      var st = status[item.source.id] || "pending";
+      if (st === "found") found++;
+      else if (st === "notfound") notfound++;
+    });
+    var verified = found + notfound;
+    var pending = list.length - verified;
+    var pct = verified ? Math.round(found / verified * 100) : null;
+
+    var levelEl = document.getElementById("meter-level");
+    var pctEl = document.getElementById("meter-pct");
+    var fill = document.getElementById("meter-fill");
+    var bar = document.getElementById("meter-bar");
+
+    var level, color;
+    if (!verified){ level = "Sem verificação"; color = "var(--faint)"; }
+    else if (found === 0){ level = "Nenhuma exposição"; color = "var(--green)"; }
+    else if (pct <= 25){ level = "Exposição baixa"; color = "#7cc79a"; }
+    else if (pct <= 50){ level = "Exposição moderada"; color = "var(--amber)"; }
+    else { level = "Exposição alta"; color = "var(--red)"; }
+
+    levelEl.textContent = level;
+    levelEl.style.color = color;
+    pctEl.textContent = verified ? pct + "%" : "—";
+    pctEl.style.color = verified ? color : "var(--faint)";
+    fill.style.width = (verified ? pct : 0) + "%";
+    fill.style.background = color;
+    bar.setAttribute("aria-valuenow", verified ? pct : 0);
+
+    document.getElementById("meter-counts").innerHTML =
+      '<span><span class="dot found"></span><b>' + found + '</b> achei</span>' +
+      '<span><span class="dot notfound"></span><b>' + notfound + '</b> não achei</span>' +
+      '<span><span class="dot pending"></span><b>' + pending + '</b> não verifiquei</span>' +
+      '<span>Verificadas: <b>' + verified + ' de ' + list.length + '</b> fontes</span>';
+    return { found: found, notfound: notfound, pending: pending, verified: verified, total: list.length, pct: pct, level: level };
+  }
+
+  /* ---------------- fluxo principal ---------------- */
+  function refresh(){
+    var raw = phoneInput.value;
+    var parsed = parsePhone(raw);
+    var name = nameInput.value.trim();
+
+    if (parsed.error){
+      current = null;
+      results.classList.remove("visible");
+      generateBtn.disabled = true;
+      if (parsed.error === "empty"){
+        hint.textContent = "Exemplo de formato: (11) 98765-4321, +55 11 98765-4321 ou só os dígitos.";
+        hint.className = "hint";
+        phoneInput.removeAttribute("aria-invalid");
+      } else {
+        var msgs = {
+          length: "Faltam dígitos: informe DDD + número (10 dígitos para fixo, 11 para celular).",
+          ddd: "Esse DDD não parece válido. Confira os dois primeiros dígitos.",
+          mobile: "Celular de 11 dígitos precisa começar com 9 depois do DDD."
+        };
+        hint.textContent = msgs[parsed.error];
+        hint.className = "hint error";
+        phoneInput.setAttribute("aria-invalid", "true");
+      }
+      return;
+    }
+
+    var sameNumber = current && current.digits === parsed.digits;
+    if (!sameNumber) status = {};
+    current = {
+      ddd: parsed.ddd, sub: parsed.sub, subFmt: parsed.subFmt,
+      mobile: parsed.mobile, digits: parsed.digits, name: name,
+      variants: buildVariants(parsed),
+      categories: buildCategories(parsed, name)
+    };
+    phoneInput.removeAttribute("aria-invalid");
+    hint.textContent = "Número reconhecido: " + (parsed.mobile ? "celular" : "fixo") +
+      " DDD " + parsed.ddd + " — (" + parsed.ddd + ") " + parsed.subFmt +
+      ". Buscas geradas abaixo; nada foi enviado.";
+    hint.className = "hint ok";
+    generateBtn.disabled = false;
+    renderVariants();
+    renderCategories();
+    updateMeter();
+    results.classList.add("visible");
+  }
+
+  phoneInput.addEventListener("input", refresh);
+  nameInput.addEventListener("input", function(){ if (current) refresh(); });
+
+  generateBtn.addEventListener("click", function(){
+    var el = document.getElementById("variants-title");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.getElementById("clear").addEventListener("click", function(){
+    phoneInput.value = "";
+    nameInput.value = "";
+    status = {};
+    refresh();
+    phoneInput.focus();
+    toast("Tudo apagado desta página.");
+  });
+
+  /* checklist + copiar variante (delegação) */
+  document.addEventListener("click", function(ev){
+    var seg = ev.target.closest ? ev.target.closest(".seg button") : null;
+    if (seg && current){
+      status[seg.getAttribute("data-source")] = seg.getAttribute("data-status");
+      renderCategories();
+      updateMeter();
+      return;
+    }
+    var copyBtn = ev.target.closest ? ev.target.closest("[data-copy-variant]") : null;
+    if (copyBtn && current){
+      var v = current.variants[parseInt(copyBtn.getAttribute("data-copy-variant"), 10)];
+      copyText(v.value, "Variante copiada: " + v.value);
+      copyBtn.classList.add("copied");
+      setTimeout(function(){ copyBtn.classList.remove("copied"); }, 1600);
+    }
+  });
+
+  /* ---------------- copiar tudo / exportar ---------------- */
+  function queriesText(){
+    var lines = [];
+    allSources().forEach(function(item){
+      lines.push("[" + item.cat + "] " + item.source.name);
+      lines.push("  Consulta: " + item.source.query);
+      lines.push("  Link: " + item.source.url);
+    });
+    return lines.join("\n");
+  }
+  document.getElementById("copy-all").addEventListener("click", function(){
+    if (!current) return;
+    copyText(queriesText(), "Todas as consultas copiadas.");
+  });
+
+  document.getElementById("export").addEventListener("click", function(){
+    if (!current) return;
+    var m = updateMeter();
+    var now = new Date();
+    var dateStr = now.toLocaleDateString("pt-BR") + " às " +
+      now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+    var statusLabel = { found: "ACHEI", notfound: "NÃO ACHEI", pending: "NÃO VERIFIQUEI" };
+    var lines = [];
+    lines.push("RELATÓRIO DE AUTOAUDITORIA — BUSCA REVERSA DO MEU NÚMERO");
+    lines.push("Gerado em " + dateStr + " (no navegador, sem envio a servidor)");
+    lines.push("");
+    lines.push("Número auditado: (" + current.ddd + ") " + current.subFmt +
+      " (" + (current.mobile ? "celular" : "fixo") + ", DDD " + current.ddd + ")");
+    if (current.name) lines.push("Nome/apelido usado na busca combinada: " + current.name);
+    lines.push("");
+    lines.push("VARIANTES DE FORMATO");
+    current.variants.forEach(function(v){ lines.push("- " + v.label + ": " + v.value); });
+    lines.push("");
+    lines.push("MEDIDOR DE EXPOSIÇÃO");
+    lines.push("- Nível: " + m.level + (m.verified ? " (" + m.pct + "% das fontes verificadas)" : ""));
+    lines.push("- Achei: " + m.found + " | Não achei: " + m.notfound +
+      " | Não verifiquei: " + m.pending + " | Total de fontes: " + m.total);
+    lines.push("");
+    lines.push("RESULTADO POR FONTE");
+    var lastCat = "";
+    allSources().forEach(function(item){
+      if (item.cat !== lastCat){ lines.push(""); lines.push("## " + item.cat); lastCat = item.cat; }
+      var st = status[item.source.id] || "pending";
+      lines.push("- [" + statusLabel[st] + "] " + item.source.name);
+      lines.push("    Consulta: " + item.source.query);
+      lines.push("    Link: " + item.source.url);
+    });
+    lines.push("");
+    lines.push("PRÓXIMOS PASSOS (se achou algo)");
+    lines.push("- Google: ferramenta 'Resultados sobre você' e remoção de resultado com dados de contato.");
+    lines.push("- Truecaller: remoção em truecaller.com/unlisting (desative a conta antes, se tiver).");
+    lines.push("- WhatsApp/Telegram: foto, recado e número visíveis só para contatos/ninguém.");
+    lines.push("- LGPD: peça a eliminação dos dados ao site/empresa; telemarketing: naomeperturbe.com.br.");
+    lines.push("");
+    lines.push("Uso apenas com o próprio número ou com consentimento do titular.");
+
+    var blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "relatorio-busca-reversa.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    toast("Relatório exportado.");
+  });
+})();
+</script>
+</body>
+</html>
