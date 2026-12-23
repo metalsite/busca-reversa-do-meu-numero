@@ -202,6 +202,74 @@
     .category-desc{margin-left:0}
   }
 
+  /* ---------- BUSCAR / varredura automática ---------- */
+  .btn.search{
+    width:100%;min-height:62px;margin-top:6px;border-radius:12px;
+    font-family:var(--cond);font-size:27px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .form-error{
+    display:none;margin-top:14px;padding:12px 14px;border-radius:10px;
+    background:var(--red-soft);border:1px solid rgba(225,6,0,.5);color:#f3d9d7;font-size:14.5px;
+  }
+  .form-error.visible{display:block}
+  .identity{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);
+    border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;margin-bottom:14px;
+  }
+  @media(min-width:640px){.identity{grid-template-columns:repeat(4,1fr)}}
+  .identity .cell{background:var(--card);padding:13px 15px;min-width:0}
+  .identity .ilabel{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);font-weight:600}
+  .identity .ivalue{font-weight:700;font-size:16.5px;line-height:1.35;overflow-wrap:anywhere}
+  .identity .ivalue.mono{font-family:var(--mono);font-size:14.5px}
+  .identity .isub{color:var(--muted);font-size:13px}
+  .score-card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;
+  }
+  .score-big{font-family:var(--cond);font-size:clamp(30px,6.5vw,42px);font-weight:700;line-height:1.05;text-transform:uppercase}
+  .score-big .red{color:var(--red)} .score-big .green{color:var(--green)}
+  .score-sub{color:var(--muted);font-size:14.5px;margin:8px 0 0}
+  .privacy-note{color:var(--faint);font-size:13.5px;margin:12px 0 0}
+  .auto-source{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+  .auto-source.found{border-color:rgba(225,6,0,.55)}
+  .auto-source.notfound{border-color:rgba(63,174,106,.4)}
+  .auto-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .auto-name{font-weight:700;font-size:16.5px;flex:1;min-width:160px}
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+    text-transform:uppercase;letter-spacing:.07em;border-radius:99px;padding:4px 11px;
+    border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  }
+  .pill.loading{color:var(--amber);border-color:rgba(224,161,0,.5)}
+  .pill.done-found{color:#fff;background:var(--red);border-color:var(--red-dark)}
+  .pill.done-none{color:#7cc79a;border-color:rgba(63,174,106,.55)}
+  .pill.error{color:#ff7a73;border-color:rgba(225,6,0,.55)}
+  .pill.manual{color:var(--amber);border-color:rgba(224,161,0,.45);text-transform:none;letter-spacing:0;font-size:12px}
+  .spinner{
+    width:13px;height:13px;border-radius:99px;flex:0 0 auto;
+    border:2px solid rgba(224,161,0,.3);border-top-color:var(--amber);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .auto-summary{color:var(--muted);font-size:14px;margin:8px 0 0}
+  .auto-summary b{color:var(--text)}
+  .exact-card{background:var(--bg2);border:1px solid var(--line-soft);border-radius:10px;padding:12px 14px;margin-top:10px}
+  .exact-title{font-weight:700;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+  .exact-snippet{color:var(--muted);font-size:14px;margin:6px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+  .exact-snippet mark,.exact-title mark{background:rgba(225,6,0,.4);color:#fff;border-radius:3px;padding:0 2px}
+  .exact-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:13.5px;color:var(--faint)}
+  .exact-meta a{font-weight:700;text-decoration:none}
+  .exact-meta a:hover{text-decoration:underline}
+  .manual-seal{
+    display:flex;gap:11px;padding:13px 15px;border-radius:var(--radius);margin-bottom:18px;
+    background:var(--amber-soft);border:1px solid rgba(224,161,0,.45);
+  }
+  .manual-seal svg{flex:0 0 auto;margin-top:1px;color:var(--amber)}
+  .manual-seal p{margin:0;font-size:14.5px;color:#f0e2c4}
+  .manual-seal strong{color:#fff}
+  .source-name-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+  @media(prefers-reduced-motion:reduce){.spinner{animation:none}}
+
   /* ---------- guia de remoção ---------- */
   details.guide{
     background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);
@@ -246,10 +314,10 @@
   <div class="hero-inner">
     <span class="kicker">Autoauditoria de privacidade</span>
     <h1>Onde seu número<br/>aparece <span class="red">na internet?</span></h1>
-    <p class="lead">Digite o seu telefone e a ferramenta monta, na hora, as <strong>variantes de formato</strong> e as <strong>buscas públicas</strong> que qualquer pessoa faria para encontrar esse número — buscadores, GitHub, redes sociais, sites de spam e mensageiros. Você abre cada busca, marca o que achou e recebe um <strong>medidor de exposição</strong>.</p>
+    <p class="lead">Digite o seu telefone, toque em <strong>BUSCAR</strong> e veja os resultados <strong>aqui mesmo, sem sair da página</strong>: a varredura consulta automaticamente GitHub, Internet Archive, Hacker News e DuckDuckGo e mostra só as aparições exatas do número. As fontes que não permitem leitura automática (Google, redes sociais, sites de spam, mensageiros) ficam logo abaixo, com a busca pronta para abrir em um toque.</p>
     <div class="notice" role="note">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff6b64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      <p><strong>Use apenas com o seu próprio número</strong> (ou com consentimento de quem é dono dele). Nada do que você digita é enviado ou guardado: tudo acontece no seu navegador, e o número só sai daqui quando <strong>você</strong> clica num link de busca externa.</p>
+      <p><strong>Use apenas com o seu próprio número</strong> (ou com consentimento de quem é dono dele). Nada é guardado: o número só sai do seu navegador quando <strong>você</strong> toca em BUSCAR (consulta direta às APIs públicas) ou abre uma busca manual — nunca por intermediário.</p>
     </div>
   </div>
 </header>
@@ -258,38 +326,53 @@
 
   <section class="panel" aria-labelledby="form-title">
     <h2 id="form-title">Seu número</h2>
-    <p class="sub">Aceita com ou sem +55, espaços, parênteses e hífen. As buscas são geradas automaticamente ao digitar.</p>
-    <label class="field">
-      <span>DDD + número</span>
-      <input type="tel" id="phone" inputmode="tel" autocomplete="off" placeholder="(DD) 9XXXX-XXXX" aria-describedby="phone-hint" />
-    </label>
-    <p class="hint" id="phone-hint" aria-live="polite">Exemplo de formato: (11) 98765-4321, +55 11 98765-4321 ou só os dígitos.</p>
-    <label class="field" style="margin-top:16px">
-      <span>Seu nome ou apelido <small>(opcional — entra numa busca combinada número + nome)</small></span>
-      <input type="text" id="name" autocomplete="off" placeholder="Como você aparece na internet" />
-    </label>
-    <div class="form-actions">
-      <button type="button" class="btn primary" id="generate" disabled>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-        Ver as buscas
+    <p class="sub">Aceita com ou sem +55, espaços, parênteses e hífen. Ao tocar em BUSCAR, a varredura roda aqui na página e os resultados aparecem logo abaixo.</p>
+    <form id="search-form" novalidate>
+      <label class="field">
+        <span>DDD + número</span>
+        <input type="tel" id="phone" inputmode="tel" autocomplete="off" placeholder="(DD) 9XXXX-XXXX" aria-describedby="phone-hint" />
+      </label>
+      <p class="hint" id="phone-hint" aria-live="polite">Exemplo de formato: (11) 98765-4321, +55 11 98765-4321 ou só os dígitos.</p>
+      <button type="submit" class="btn primary search" id="generate">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <span id="generate-label">Buscar</span>
       </button>
-      <button type="button" class="btn" id="clear">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
-        Limpar tudo
-      </button>
-    </div>
+      <div class="form-error" id="form-error" role="alert"></div>
+      <label class="field" style="margin-top:18px">
+        <span>Seu nome ou apelido <small>(opcional — entra numa busca combinada número + nome nas fontes manuais; preencha antes de buscar, ou toque em BUSCAR de novo depois)</small></span>
+        <input type="text" id="name" autocomplete="off" placeholder="Como você aparece na internet" />
+      </label>
+      <div class="form-actions">
+        <button type="button" class="btn" id="clear">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></svg>
+          Limpar tudo
+        </button>
+      </div>
+    </form>
   </section>
 
   <div id="results">
+    <section class="section" aria-labelledby="auto-title">
+      <div class="section-head"><span class="num">1</span><h2 class="section-title" id="auto-title" tabindex="-1">Resultados da varredura</h2></div>
+      <p class="section-desc">Identificação do número e aparições encontradas automaticamente, sem sair desta página. Só conta como resultado o item cujo texto contém o número exato (com DDD) — o resto é descartado e a conta aparece em cada fonte.</p>
+      <div class="identity" id="identity"></div>
+      <div class="score-card">
+        <div class="score-big" id="score-big" aria-live="polite">Varrendo as fontes…</div>
+        <p class="score-sub" id="score-sub"></p>
+        <p class="privacy-note">Privacidade: ao tocar em BUSCAR, o seu navegador consulta diretamente as APIs públicas do GitHub, do Internet Archive, do Hacker News e do DuckDuckGo — sem intermediário, sem chave e sem guardar nada. Nas fontes manuais (etapa 4), o número só sai daqui quando você toca para abrir a busca.</p>
+      </div>
+      <div id="auto-sources"></div>
+    </section>
+
     <section class="section" aria-labelledby="variants-title">
-      <div class="section-head"><span class="num">1</span><h2 class="section-title" id="variants-title">Variantes do número</h2></div>
+      <div class="section-head"><span class="num">2</span><h2 class="section-title" id="variants-title">Variantes do número</h2></div>
       <p class="section-desc">Quem publica um telefone escolhe um formato — e cada formato é uma busca diferente. Estas são as formas que o seu número pode assumir na web. Toque no ícone para copiar qualquer uma.</p>
       <div class="variants" id="variants"></div>
     </section>
 
     <section class="section" aria-labelledby="meter-title">
-      <div class="section-head"><span class="num">2</span><h2 class="section-title" id="meter-title">Medidor de exposição</h2></div>
-      <p class="section-desc">Abra as buscas da etapa 3 e marque cada fonte: <strong>achei</strong>, <strong>não achei</strong> ou deixe em <strong>não verifiquei</strong>. O medidor é calculado só sobre o que você já verificou.</p>
+      <div class="section-head"><span class="num">3</span><h2 class="section-title" id="meter-title">Medidor de exposição</h2></div>
+      <p class="section-desc">As fontes automáticas da etapa 1 já entram marcadas sozinhas. Nas fontes manuais da etapa 4, abra cada busca e marque <strong>achei</strong>, <strong>não achei</strong> ou deixe em <strong>não verifiquei</strong>. O medidor é calculado só sobre o que já foi verificado.</p>
       <div class="meter-card">
         <div class="meter-top">
           <div>
@@ -317,14 +400,18 @@
     </section>
 
     <section class="section" aria-labelledby="sources-title">
-      <div class="section-head"><span class="num">3</span><h2 class="section-title" id="sources-title">Buscas públicas, fonte a fonte</h2></div>
-      <p class="section-desc">Cada botão abre a busca já montada, numa aba nova. A consulta exata aparece embaixo de cada fonte, para você saber o que está sendo procurado.</p>
+      <div class="section-head"><span class="num">4</span><h2 class="section-title" id="sources-title">Fontes que exigem abertura manual</h2></div>
+      <p class="section-desc">Google, Bing, redes sociais, sites de identificação de chamadas e mensageiros não permitem que esta página leia os resultados automaticamente — por isso nenhum resultado deles é prometido aqui dentro. Cada botão abre a busca já montada, numa aba nova, e você marca o que achou.</p>
+      <div class="manual-seal">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        <p><strong>Estas fontes não permitem leitura automática</strong> — toque para abrir já com a busca pronta. A consulta exata aparece embaixo de cada fonte, para você saber o que está sendo procurado.</p>
+      </div>
       <div id="categories"></div>
     </section>
   </div>
 
   <section class="section" aria-labelledby="guide-title">
-    <div class="section-head"><span class="num">4</span><h2 class="section-title" id="guide-title">Achou? Como reduzir a exposição</h2></div>
+    <div class="section-head"><span class="num">5</span><h2 class="section-title" id="guide-title">Achou? Como reduzir a exposição</h2></div>
     <p class="section-desc">Encontrar o número em algum lugar não é o fim — quase tudo tem caminho de remoção ou de trava de privacidade. Comece pelo que você marcou como “achei”.</p>
 
     <details class="guide">
@@ -413,13 +500,13 @@
       </div>
       <div class="tip">
         <h4>O que esta ferramenta não faz</h4>
-        <p>Ela não consulta operadora, não revela titular, CPF ou endereço, e não acessa nenhuma base fechada. Só monta as buscas públicas que qualquer pessoa faria — para você ver o que os outros veem.</p>
+        <p>Ela não consulta operadora, não revela titular, CPF ou endereço, e não acessa nenhuma base fechada. A varredura automática e as buscas manuais só usam fontes públicas — as mesmas que qualquer pessoa consultaria — para você ver o que os outros veem.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    Ferramenta de autoauditoria: nenhum número é embutido, enviado ou armazenado por esta página. As buscas abrem nos serviços de cada fonte, sujeitos às regras deles. Use somente com o seu número ou com consentimento do titular.
+    Ferramenta de autoauditoria: nenhum número é embutido ou armazenado por esta página. Ao tocar em BUSCAR, seu navegador consulta diretamente as APIs públicas do GitHub, do Internet Archive, do Hacker News e do DuckDuckGo; as demais buscas abrem nos serviços de cada fonte, sujeitos às regras deles. Use somente com o seu número ou com consentimento do titular.
   </footer>
 </main>
 
@@ -436,8 +523,39 @@
   var toastEl    = document.getElementById("toast");
   var toastTimer = null;
 
-  var current = null;        // {ddd, sub, subFmt, mobile, digits, variants, categories}
-  var status  = {};          // sourceId -> "pending" | "found" | "notfound"
+  var current = null;        // número da última busca (resultados exibidos)
+  var status  = {};          // fonte manual -> "pending" | "found" | "notfound"
+  var autoState = {};        // fonte automática -> {state, rawTotal, examined, exact, discarded, errorMsg}
+  var scanToken = 0;         // invalida varredura antiga ao limpar/buscar de novo
+  var searching = false;
+
+  /* DDD -> cidade principal da área / UF (identificação offline) */
+  var DDD_INFO = {
+    "11":["São Paulo","SP"],"12":["São José dos Campos","SP"],"13":["Santos","SP"],
+    "14":["Bauru","SP"],"15":["Sorocaba","SP"],"16":["Ribeirão Preto","SP"],
+    "17":["São José do Rio Preto","SP"],"18":["Presidente Prudente","SP"],"19":["Campinas","SP"],
+    "21":["Rio de Janeiro","RJ"],"22":["Campos dos Goytacazes","RJ"],"24":["Volta Redonda","RJ"],
+    "27":["Vitória","ES"],"28":["Cachoeiro de Itapemirim","ES"],
+    "31":["Belo Horizonte","MG"],"32":["Juiz de Fora","MG"],"33":["Governador Valadares","MG"],
+    "34":["Uberlândia","MG"],"35":["Poços de Caldas","MG"],"37":["Divinópolis","MG"],
+    "38":["Montes Claros","MG"],
+    "41":["Curitiba","PR"],"42":["Ponta Grossa","PR"],"43":["Londrina","PR"],
+    "44":["Maringá","PR"],"45":["Foz do Iguaçu","PR"],"46":["Pato Branco","PR"],
+    "47":["Joinville","SC"],"48":["Florianópolis","SC"],"49":["Chapecó","SC"],
+    "51":["Porto Alegre","RS"],"53":["Pelotas","RS"],"54":["Caxias do Sul","RS"],
+    "55":["Santa Maria","RS"],
+    "61":["Brasília","DF"],"62":["Goiânia","GO"],"64":["Rio Verde","GO"],
+    "63":["Palmas","TO"],"65":["Cuiabá","MT"],"66":["Rondonópolis","MT"],
+    "67":["Campo Grande","MS"],"68":["Rio Branco","AC"],"69":["Porto Velho","RO"],
+    "71":["Salvador","BA"],"73":["Ilhéus","BA"],"74":["Juazeiro","BA"],
+    "75":["Feira de Santana","BA"],"77":["Vitória da Conquista","BA"],"79":["Aracaju","SE"],
+    "81":["Recife","PE"],"87":["Petrolina","PE"],"82":["Maceió","AL"],
+    "83":["João Pessoa","PB"],"84":["Natal","RN"],"85":["Fortaleza","CE"],
+    "88":["Juazeiro do Norte","CE"],"86":["Teresina","PI"],"89":["Picos","PI"],
+    "91":["Belém","PA"],"93":["Santarém","PA"],"94":["Marabá","PA"],
+    "92":["Manaus","AM"],"97":["Interior do Amazonas","AM"],"95":["Boa Vista","RR"],
+    "96":["Macapá","AP"],"98":["São Luís","MA"],"99":["Imperatriz","MA"]
+  };
 
   /* ---------------- utilidades ---------------- */
   function esc(s){
@@ -475,7 +593,7 @@
     else if (d.charAt(0) === "0" && (d.length === 11 || d.length === 12)) d = d.slice(1);
     if (d.length !== 10 && d.length !== 11) return { error: "length" };
     var ddd = d.slice(0, 2), sub = d.slice(2);
-    if (parseInt(ddd, 10) < 11 || ddd.charAt(1) === "0") return { error: "ddd" };
+    if (!DDD_INFO[ddd]) return { error: "ddd" };
     var mobile = (d.length === 11);
     if (mobile && sub.charAt(0) !== "9") return { error: "mobile" };
     var subFmt = mobile ? sub.slice(0,5) + "-" + sub.slice(5)
@@ -631,6 +749,430 @@
     ];
   }
 
+  /* ---------------- varredura automática ----------------
+     APIs públicas com CORS, sem chave e sem intermediário: o navegador
+     consulta cada fonte diretamente. As APIs tokenizam os dígitos e
+     devolvem muito falso positivo, então só conta como resultado o item
+     cujo texto retornado contém o número exato com DDD (qualquer formato:
+     colado, com espaços, parênteses, hífen, 0 ou +55 na frente). */
+  function exactMatch(text, p){
+    if (!text) return null;
+    var sep = "[\\s().\\-]*";
+    var core = p.digits.split("").join(sep);
+    var re = new RegExp("(\\+?55" + sep + ")?(0" + sep + ")?" + core, "g");
+    var m;
+    while ((m = re.exec(text)) !== null){
+      var before = m.index > 0 ? text.charAt(m.index - 1) : "";
+      var after = text.charAt(m.index + m[0].length);
+      if (/\d/.test(before) || /\d/.test(after)) continue; // parte de número maior
+      return { index: m.index, text: m[0] };
+    }
+    return null;
+  }
+  function snippetAround(text, match){
+    var start = Math.max(0, match.index - 90);
+    var end = Math.min(text.length, match.index + match.text.length + 90);
+    return {
+      before: (start > 0 ? "…" : "") + text.slice(start, match.index),
+      hit: match.text,
+      after: text.slice(match.index + match.text.length, end) + (end < text.length ? "…" : "")
+    };
+  }
+  function stripHtml(s){
+    return String(s || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&#x([0-9a-fA-F]+);/g, function(_, h){ return String.fromCharCode(parseInt(h, 16)); })
+      .replace(/&#(\d+);/g, function(_, d){ return String.fromCharCode(parseInt(d, 10)); })
+      .replace(/&quot;/g, '"').replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+      .replace(/[ \t]+/g, " ").trim();
+  }
+  function fetchJSON(url, headers){
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+    var opts = { headers: headers || { "Accept": "application/json" } };
+    if (ctrl) opts.signal = ctrl.signal;
+    return fetch(url, opts).then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok){
+        var err = new Error("HTTP " + res.status);
+        err.status = res.status;
+        throw err;
+      }
+      return res.json();
+    }, function(e){
+      if (timer) clearTimeout(timer);
+      throw e;
+    });
+  }
+  function githubSearch(endpoint, p, mapItem){
+    var q = encodeURIComponent('"' + p.digits + '"');
+    var items = [], rawTotal = 0, page = 1;
+    function next(){
+      var url = "https://api.github.com/search/" + endpoint +
+        "?q=" + q + "&per_page=100&page=" + page;
+      return fetchJSON(url, { "Accept": "application/vnd.github+json" }).then(function(data){
+        rawTotal = data.total_count || 0;
+        (data.items || []).forEach(function(it){ items.push(mapItem(it)); });
+        if (items.length < rawTotal && page < 3 && (data.items || []).length){
+          page++;
+          return next();
+        }
+        return { rawTotal: rawTotal, examined: items.length, items: items };
+      });
+    }
+    return next();
+  }
+  function repoNameFromUrl(url){
+    var m = /\/repos\/([^/]+\/[^/]+)/.exec(url || "");
+    return m ? m[1] : "";
+  }
+
+  var AUTO_SOURCES = [
+    { id:"auto-gh-commits", name:"GitHub — mensagens de commit",
+      manualUrl:function(p){ return "https://github.com/search?q=" + encodeURIComponent('"' + p.digits + '"') + "&type=commits"; },
+      queryText:function(p){ return 'api.github.com/search/commits?q="' + p.digits + '"'; },
+      fetchItems:function(p){
+        return githubSearch("commits", p, function(it){
+          var msg = (it.commit && it.commit.message) || "";
+          return {
+            title: (it.repository ? it.repository.full_name : "") + " — " + msg.split("\n")[0],
+            text: msg + "\n" + (it.repository ? it.repository.full_name : ""),
+            date: it.commit && it.commit.author ? it.commit.author.date : null,
+            url: it.html_url
+          };
+        });
+      } },
+    { id:"auto-gh-issues", name:"GitHub — issues e pull requests",
+      manualUrl:function(p){ return "https://github.com/search?q=" + encodeURIComponent('"' + p.digits + '"') + "&type=issues"; },
+      queryText:function(p){ return 'api.github.com/search/issues?q="' + p.digits + '"'; },
+      fetchItems:function(p){
+        return githubSearch("issues", p, function(it){
+          var repo = repoNameFromUrl(it.repository_url);
+          return {
+            title: (repo ? repo + " — " : "") + (it.title || ""),
+            text: (it.title || "") + "\n" + (it.body || ""),
+            date: it.created_at,
+            meta: it.pull_request ? "Pull request" : "Issue",
+            url: it.html_url
+          };
+        });
+      } },
+    { id:"auto-gh-repos", name:"GitHub — repositórios",
+      manualUrl:function(p){ return "https://github.com/search?q=" + encodeURIComponent('"' + p.digits + '"') + "&type=repositories"; },
+      queryText:function(p){ return 'api.github.com/search/repositories?q="' + p.digits + '"'; },
+      fetchItems:function(p){
+        return githubSearch("repositories", p, function(it){
+          return {
+            title: it.full_name || "",
+            text: (it.full_name || "") + "\n" + (it.description || "") + "\n" + (it.homepage || ""),
+            date: it.created_at,
+            url: it.html_url
+          };
+        });
+      } },
+    { id:"auto-gh-users", name:"GitHub — usuários",
+      manualUrl:function(p){ return "https://github.com/search?q=" + encodeURIComponent('"' + p.digits + '"') + "&type=users"; },
+      queryText:function(p){ return 'api.github.com/search/users?q="' + p.digits + '"'; },
+      fetchItems:function(p){
+        return githubSearch("users", p, function(it){
+          return {
+            title: "@" + (it.login || ""),
+            text: it.login || "",
+            date: null,
+            meta: "Nome de usuário igual ao número",
+            url: it.html_url
+          };
+        });
+      } },
+    { id:"auto-archive", name:"Internet Archive — itens arquivados",
+      manualUrl:function(p){ return "https://archive.org/search?query=" + encodeURIComponent('"' + p.digits + '"'); },
+      queryText:function(p){ return 'archive.org/advancedsearch.php?q="' + p.digits + '" OR "55' + p.digits + '" OR "' + p.subFmt + '"'; },
+      fetchItems:function(p){
+        var q = '"' + p.digits + '" OR "55' + p.digits + '" OR "' + p.subFmt + '"';
+        var url = "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(q) +
+          "&fl[]=identifier&fl[]=title&fl[]=description&fl[]=date&rows=50&output=json";
+        return fetchJSON(url).then(function(data){
+          var resp = data.response || {};
+          var docs = resp.docs || [];
+          return {
+            rawTotal: resp.numFound || 0,
+            examined: docs.length,
+            items: docs.map(function(d){
+              var desc = Array.isArray(d.description) ? d.description.join(" ") : (d.description || "");
+              var title = Array.isArray(d.title) ? d.title.join(" ") : (d.title || d.identifier || "");
+              return {
+                title: title,
+                text: title + "\n" + stripHtml(desc) + "\n" + (d.identifier || ""),
+                date: d.date || null,
+                url: "https://archive.org/details/" + encodeURIComponent(d.identifier || "")
+              };
+            })
+          };
+        });
+      } },
+    { id:"auto-hn", name:"Hacker News — posts e comentários",
+      manualUrl:function(p){ return "https://hn.algolia.com/?q=" + encodeURIComponent(p.digits); },
+      queryText:function(p){ return "hn.algolia.com/api/v1/search?query=" + p.digits; },
+      fetchItems:function(p){
+        var url = "https://hn.algolia.com/api/v1/search?query=" +
+          encodeURIComponent(p.digits) + "&hitsPerPage=50";
+        return fetchJSON(url).then(function(data){
+          var hits = data.hits || [];
+          return {
+            rawTotal: data.nbHits || 0,
+            examined: hits.length,
+            items: hits.map(function(h){
+              var title = h.title || h.story_title || "Comentário no Hacker News";
+              return {
+                title: stripHtml(title),
+                text: stripHtml(title) + "\n" + stripHtml(h.story_text || h.comment_text || ""),
+                date: h.created_at,
+                meta: h.author ? "por " + h.author : null,
+                url: "https://news.ycombinator.com/item?id=" + encodeURIComponent(h.objectID || "")
+              };
+            })
+          };
+        });
+      } },
+    { id:"auto-ddg", name:"DuckDuckGo — resposta instantânea",
+      manualUrl:function(p){ return "https://duckduckgo.com/?q=" + encodeURIComponent('"' + p.digits + '"'); },
+      queryText:function(p){ return "api.duckduckgo.com/?q=" + p.digits + " (resposta instantânea, não é a busca web completa)"; },
+      fetchItems:function(p){
+        var url = "https://api.duckduckgo.com/?q=" + encodeURIComponent(p.digits) +
+          "&format=json&no_html=1&skip_disambig=1";
+        return fetchJSON(url).then(function(data){
+          var items = [];
+          if (data.AbstractText || data.Heading){
+            items.push({ title: data.Heading || "Resumo", text: (data.Heading || "") + "\n" + (data.AbstractText || ""),
+              date: null, url: data.AbstractURL || "" });
+          }
+          if (data.Answer){
+            items.push({ title: "Resposta direta", text: String(data.Answer), date: null, url: "" });
+          }
+          (data.Results || []).forEach(function(r){
+            items.push({ title: stripHtml(r.Text || ""), text: r.Text || "", date: null, url: r.FirstURL || "" });
+          });
+          (function walk(topics){
+            (topics || []).forEach(function(t){
+              if (t.Topics) walk(t.Topics);
+              else if (t.Text) items.push({ title: stripHtml(t.Text), text: t.Text, date: null, url: t.FirstURL || "" });
+            });
+          })(data.RelatedTopics);
+          return { rawTotal: items.length, examined: items.length, items: items };
+        });
+      } }
+  ];
+
+  function filterExact(result, p){
+    var exact = [], seen = {};
+    result.items.forEach(function(item){
+      var match = exactMatch(item.text, p) || exactMatch(item.title, p);
+      if (!match) return;
+      var key = item.url || item.title;
+      if (seen[key]) return;
+      seen[key] = true;
+      var inTitle = exactMatch(item.title, p);
+      exact.push({
+        title: item.title,
+        titleMatch: inTitle,
+        snippet: inTitle ? null : snippetAround(item.text, match),
+        date: item.date || null,
+        meta: item.meta || null,
+        url: item.url || ""
+      });
+    });
+    return exact;
+  }
+  function formatDate(iso){
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso).slice(0, 10);
+    return d.toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" });
+  }
+  function highlighted(text, match){
+    if (!match) return esc(text);
+    return esc(text.slice(0, match.index)) + "<mark>" + esc(match.text) + "</mark>" +
+      esc(text.slice(match.index + match.text.length));
+  }
+
+  function renderIdentity(){
+    var p = current;
+    var info = DDD_INFO[p.ddd] || ["", ""];
+    var type = p.mobile ? "Celular" : "Fixo";
+    var typeSub = p.mobile ? "9 dígitos após o DDD"
+      : (/^[2-5]/.test(p.sub) ? "8 dígitos após o DDD" : "8 dígitos — fixo ou celular antigo sem o 9");
+    document.getElementById("identity").innerHTML =
+      '<div class="cell"><div class="ilabel">Número</div>' +
+        '<div class="ivalue mono">(' + p.ddd + ') ' + esc(p.subFmt) + '</div>' +
+        '<div class="isub">Formato válido</div></div>' +
+      '<div class="cell"><div class="ilabel">Internacional</div>' +
+        '<div class="ivalue mono">+55 ' + p.ddd + ' ' + esc(p.subFmt) + '</div>' +
+        '<div class="isub">Brasil (+55)</div></div>' +
+      '<div class="cell"><div class="ilabel">Tipo</div>' +
+        '<div class="ivalue">' + type + '</div>' +
+        '<div class="isub">' + typeSub + '</div></div>' +
+      '<div class="cell"><div class="ilabel">DDD ' + p.ddd + '</div>' +
+        '<div class="ivalue">' + esc(info[0]) + '/' + esc(info[1]) + '</div>' +
+        '<div class="isub">Cidade principal da área do DDD</div></div>';
+  }
+
+  function autoTotals(){
+    var exact = 0, sourcesWith = 0, done = 0, errors = 0;
+    AUTO_SOURCES.forEach(function(src){
+      var st = autoState[src.id];
+      if (!st) return;
+      if (st.state === "done"){
+        done++;
+        exact += st.exact.length;
+        if (st.exact.length) sourcesWith++;
+      } else if (st.state === "error") errors++;
+    });
+    return { exact: exact, sourcesWith: sourcesWith, done: done, errors: errors, total: AUTO_SOURCES.length };
+  }
+  function renderScore(){
+    var t = autoTotals();
+    var big = document.getElementById("score-big");
+    var sub = document.getElementById("score-sub");
+    var finished = (t.done + t.errors) >= t.total;
+    if (!finished){
+      big.innerHTML = "Varrendo as fontes…";
+      sub.textContent = "Consultando fonte " + Math.min(t.done + t.errors + 1, t.total) +
+        " de " + t.total + " — até agora, " + t.exact +
+        (t.exact === 1 ? " aparição exata" : " aparições exatas") + " em " +
+        t.sourcesWith + (t.sourcesWith === 1 ? " fonte" : " fontes") + ".";
+      return;
+    }
+    if (t.exact === 0 && t.done === 0){
+      big.innerHTML = '<span style="color:var(--amber)">Não consegui consultar</span> as fontes automáticas';
+    } else if (t.exact === 0){
+      big.innerHTML = '<span class="green">Nenhuma aparição exata</span> nas fontes ' +
+        (t.errors ? "consultadas" : "automáticas");
+    } else {
+      big.innerHTML = '<span class="red">' + t.exact + (t.exact === 1 ? " aparição exata" : " aparições exatas") +
+        "</span> em " + t.sourcesWith + (t.sourcesWith === 1 ? " fonte automática" : " fontes automáticas");
+    }
+    sub.textContent = "Varredura concluída: " + t.done + " de " + t.total + " fontes consultadas" +
+      (t.errors ? ", " + t.errors + (t.errors === 1 ? " falhou" : " falharam") + " (abra manualmente abaixo)" : "") +
+      (t.done ? ". Resultado vazio é boa notícia." : ". Isso não significa que o número não aparece — significa que a consulta falhou; use os botões manuais de cada fonte.") +
+      " Agora confira as fontes manuais da etapa 4 — Google e redes sociais só aparecem lá.";
+  }
+
+  function renderAutoSources(){
+    var box = document.getElementById("auto-sources");
+    box.innerHTML = AUTO_SOURCES.map(function(src){
+      var st = autoState[src.id] || { state: "pending" };
+      var pill, body = "", cls = "";
+      if (st.state === "pending"){
+        pill = '<span class="pill">Aguardando</span>';
+      } else if (st.state === "loading"){
+        pill = '<span class="pill loading"><span class="spinner" aria-hidden="true"></span>Buscando…</span>';
+      } else if (st.state === "error"){
+        pill = '<span class="pill error">Erro na consulta</span>';
+        body = '<p class="auto-summary">Não consegui consultar esta fonte automaticamente' +
+          (st.errorMsg ? " (" + esc(st.errorMsg) + ")" : "") +
+          '. Nenhum resultado foi inventado — abra a busca manual:</p>' +
+          '<div class="actions"><a class="btn small" href="' + esc(src.manualUrl(current)) +
+          '" target="_blank" rel="noopener noreferrer">Abrir busca manual ' + extIcon + '</a></div>';
+      } else {
+        var n = st.exact.length;
+        cls = n ? " found" : " notfound";
+        pill = n
+          ? '<span class="pill done-found">' + n + (n === 1 ? " resultado exato" : " resultados exatos") + '</span>'
+          : '<span class="pill done-none">Nenhum resultado exato</span>';
+        var parts = [];
+        if (n === 0) parts.push("<b>Nenhum resultado exato nesta fonte.</b>");
+        else parts.push("<b>" + n + (n === 1 ? " resultado exato" : " resultados exatos") + "</b> contendo o número com DDD.");
+        if (st.discarded > 0){
+          parts.push(st.rawTotal + (st.rawTotal === 1 ? " item bruto" : " itens brutos") +
+            " retornados pela API; examinei " + st.examined + " e descartei " + st.discarded +
+            " por não conterem o número exato (a API separa os dígitos e gera falso positivo).");
+        } else if (st.rawTotal > 0){
+          parts.push(st.rawTotal + (st.rawTotal === 1 ? " item bruto examinado." : " itens brutos examinados."));
+        }
+        if (st.rawTotal > st.examined){
+          parts.push("Para varrer além dos " + st.examined + " primeiros, abra a busca manual.");
+        }
+        body = '<p class="auto-summary">' + parts.join(" ") + '</p>';
+        var shown = st.exact.slice(0, 20);
+        body += shown.map(function(item){
+          var meta = [];
+          if (item.date) meta.push("<span>" + esc(formatDate(item.date)) + "</span>");
+          if (item.meta) meta.push("<span>" + esc(item.meta) + "</span>");
+          if (item.url) meta.push('<a href="' + esc(item.url) + '" target="_blank" rel="noopener noreferrer">Abrir original ' + extIcon + '</a>');
+          return '<div class="exact-card">' +
+            '<div class="exact-title">' + highlighted(item.title, item.titleMatch) + '</div>' +
+            (item.snippet
+              ? '<p class="exact-snippet">' + esc(item.snippet.before) + "<mark>" + esc(item.snippet.hit) + "</mark>" + esc(item.snippet.after) + '</p>'
+              : "") +
+            (meta.length ? '<div class="exact-meta">' + meta.join("") + '</div>' : "") +
+            '</div>';
+        }).join("");
+        if (st.exact.length > shown.length){
+          body += '<p class="auto-summary">…e mais ' + (st.exact.length - shown.length) +
+            ' resultados exatos (todos entram no relatório exportado).</p>';
+        }
+      }
+      return '<article class="auto-source' + cls + '">' +
+        '<div class="auto-head"><div class="auto-name">' + esc(src.name) + '</div>' + pill + '</div>' +
+        body + '</article>';
+    }).join("");
+  }
+
+  function runAutoScan(token){
+    var p = current;
+    autoState = {};
+    AUTO_SOURCES.forEach(function(src){ autoState[src.id] = { state: "pending" }; });
+    renderAutoSources();
+    renderScore();
+    updateMeter();
+    var chain = Promise.resolve();
+    AUTO_SOURCES.forEach(function(src){
+      chain = chain.then(function(){
+        if (token !== scanToken) return;
+        autoState[src.id] = { state: "loading" };
+        renderAutoSources();
+        renderScore();
+        return src.fetchItems(p).then(function(result){
+          if (token !== scanToken) return;
+          var exact = filterExact(result, p);
+          autoState[src.id] = {
+            state: "done",
+            rawTotal: result.rawTotal,
+            examined: result.examined,
+            exact: exact,
+            discarded: Math.max(0, result.examined - exact.length)
+          };
+        }, function(err){
+          if (token !== scanToken) return;
+          var msg = "falha de rede ou tempo esgotado";
+          if (err && (err.status === 403 || err.status === 429)){
+            msg = "limite de consultas da API atingido — aguarde um minuto e busque de novo";
+          } else if (err && err.status){
+            msg = "a fonte respondeu HTTP " + err.status;
+          }
+          autoState[src.id] = { state: "error", errorMsg: msg };
+        }).then(function(){
+          if (token !== scanToken) return;
+          renderAutoSources();
+          renderScore();
+          updateMeter();
+        });
+      });
+    });
+    return chain.then(function(){
+      if (token !== scanToken) return;
+      searching = false;
+      generateBtn.disabled = false;
+      document.getElementById("generate-label").textContent = "Buscar";
+      var t = autoTotals();
+      toast(t.exact
+        ? "Varredura concluída: " + t.exact + (t.exact === 1 ? " aparição exata" : " aparições exatas") + "."
+        : (t.done
+          ? "Varredura concluída: nenhuma aparição exata nas fontes consultadas."
+          : "Não consegui consultar as fontes automáticas — use os botões manuais."));
+    });
+  }
+
   /* ---------------- renderização ---------------- */
   var copyIcon = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   var extIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
@@ -655,7 +1197,8 @@
         }
         return '<article class="source' + (st !== "pending" ? " " + st : "") + '" id="src-' + s.id + '">' +
           '<div class="source-main"><div class="source-text">' +
-            '<div class="source-name">' + esc(s.name) + '</div>' +
+            '<div class="source-name-row"><span class="source-name">' + esc(s.name) + '</span>' +
+            '<span class="pill manual">Abertura manual</span></div>' +
             '<p class="source-desc">' + esc(s.desc) + '</p>' +
           '</div>' +
           '<a class="open-btn" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Abrir busca ' + extIcon + '</a></div>' +
@@ -687,8 +1230,17 @@
       if (st === "found") found++;
       else if (st === "notfound") notfound++;
     });
+    /* fontes automáticas entram marcadas sozinhas */
+    AUTO_SOURCES.forEach(function(src){
+      var st = autoState[src.id];
+      if (st && st.state === "done"){
+        if (st.exact.length) found++;
+        else notfound++;
+      }
+    });
+    var totalSources = list.length + AUTO_SOURCES.length;
     var verified = found + notfound;
-    var pending = list.length - verified;
+    var pending = totalSources - verified;
     var pct = verified ? Math.round(found / verified * 100) : null;
 
     var levelEl = document.getElementById("meter-level");
@@ -716,69 +1268,106 @@
       '<span><span class="dot notfound"></span><b>' + notfound + '</b> não achei</span>' +
       '<span><span class="dot pending"></span><b>' + pending + '</b> não verifiquei</span>' +
       '<span>Verificadas: <b>' + verified + ' de ' + list.length + '</b> fontes</span>';
-    return { found: found, notfound: notfound, pending: pending, verified: verified, total: list.length, pct: pct, level: level };
+    return { found: found, notfound: notfound, pending: pending, verified: verified, total: totalSources, pct: pct, level: level };
   }
 
   /* ---------------- fluxo principal ---------------- */
-  function refresh(){
-    var raw = phoneInput.value;
-    var parsed = parsePhone(raw);
-    var name = nameInput.value.trim();
+  var formError = document.getElementById("form-error");
+  var ERROR_MSGS = {
+    empty: "Digite o número com DDD para buscar.",
+    length: "Número inválido: faltam dígitos. Informe DDD + número (10 dígitos para fixo, 11 para celular).",
+    ddd: "Número inválido: esse DDD não existe no Brasil. Confira os dois primeiros dígitos.",
+    mobile: "Número inválido: celular de 11 dígitos precisa começar com 9 depois do DDD."
+  };
 
+  /* Ao digitar: só valida e identifica. Nada é consultado fora da página
+     até o toque em BUSCAR. Se o número/nome mudar depois de uma busca,
+     os resultados antigos somem para não confundir. */
+  function onInput(){
+    var parsed = parsePhone(phoneInput.value);
+    formError.classList.remove("visible");
     if (parsed.error){
-      current = null;
-      results.classList.remove("visible");
-      generateBtn.disabled = true;
       if (parsed.error === "empty"){
         hint.textContent = "Exemplo de formato: (11) 98765-4321, +55 11 98765-4321 ou só os dígitos.";
         hint.className = "hint";
         phoneInput.removeAttribute("aria-invalid");
       } else {
-        var msgs = {
-          length: "Faltam dígitos: informe DDD + número (10 dígitos para fixo, 11 para celular).",
-          ddd: "Esse DDD não parece válido. Confira os dois primeiros dígitos.",
-          mobile: "Celular de 11 dígitos precisa começar com 9 depois do DDD."
-        };
-        hint.textContent = msgs[parsed.error];
+        hint.textContent = ERROR_MSGS[parsed.error];
         hint.className = "hint error";
         phoneInput.setAttribute("aria-invalid", "true");
       }
+    } else {
+      var info = DDD_INFO[parsed.ddd];
+      phoneInput.removeAttribute("aria-invalid");
+      hint.textContent = "Número válido: " + (parsed.mobile ? "celular" : "fixo") +
+        " (" + parsed.ddd + ") " + parsed.subFmt + " — DDD " + parsed.ddd +
+        " (" + info[0] + "/" + info[1] + "). Toque em BUSCAR para varrer as fontes.";
+      hint.className = "hint ok";
+    }
+    if (current && (parsed.error || parsed.digits !== current.digits ||
+        nameInput.value.trim() !== current.name)){
+      scanToken++;
+      searching = false;
+      generateBtn.disabled = false;
+      document.getElementById("generate-label").textContent = "Buscar";
+      current = null;
+      autoState = {};
+      results.classList.remove("visible");
+    }
+  }
+
+  function runSearch(){
+    if (searching) return;
+    var parsed = parsePhone(phoneInput.value);
+    var name = nameInput.value.trim();
+    if (parsed.error){
+      formError.textContent = ERROR_MSGS[parsed.error];
+      formError.classList.add("visible");
+      phoneInput.setAttribute("aria-invalid", "true");
+      hint.textContent = ERROR_MSGS[parsed.error];
+      hint.className = "hint error";
+      phoneInput.focus();
       return;
     }
-
-    var sameNumber = current && current.digits === parsed.digits;
-    if (!sameNumber) status = {};
+    formError.classList.remove("visible");
+    if (!current || current.digits !== parsed.digits) status = {};
     current = {
       ddd: parsed.ddd, sub: parsed.sub, subFmt: parsed.subFmt,
       mobile: parsed.mobile, digits: parsed.digits, name: name,
       variants: buildVariants(parsed),
       categories: buildCategories(parsed, name)
     };
-    phoneInput.removeAttribute("aria-invalid");
-    hint.textContent = "Número reconhecido: " + (parsed.mobile ? "celular" : "fixo") +
-      " DDD " + parsed.ddd + " — (" + parsed.ddd + ") " + parsed.subFmt +
-      ". Buscas geradas abaixo; nada foi enviado.";
-    hint.className = "hint ok";
-    generateBtn.disabled = false;
+    searching = true;
+    generateBtn.disabled = true;
+    document.getElementById("generate-label").textContent = "Buscando…";
+    renderIdentity();
     renderVariants();
     renderCategories();
-    updateMeter();
     results.classList.add("visible");
+    var title = document.getElementById("auto-title");
+    title.scrollIntoView({ behavior: "smooth", block: "start" });
+    runAutoScan(++scanToken);
   }
 
-  phoneInput.addEventListener("input", refresh);
-  nameInput.addEventListener("input", function(){ if (current) refresh(); });
-
-  generateBtn.addEventListener("click", function(){
-    var el = document.getElementById("variants-title");
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  phoneInput.addEventListener("input", onInput);
+  nameInput.addEventListener("input", onInput);
+  document.getElementById("search-form").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    runSearch();
   });
 
   document.getElementById("clear").addEventListener("click", function(){
+    scanToken++;
+    searching = false;
+    generateBtn.disabled = false;
+    document.getElementById("generate-label").textContent = "Buscar";
     phoneInput.value = "";
     nameInput.value = "";
     status = {};
-    refresh();
+    autoState = {};
+    current = null;
+    results.classList.remove("visible");
+    onInput();
     phoneInput.focus();
     toast("Tudo apagado desta página.");
   });
@@ -803,7 +1392,14 @@
 
   /* ---------------- copiar tudo / exportar ---------------- */
   function queriesText(){
-    var lines = [];
+    var lines = ["FONTES AUTOMÁTICAS (consultadas ao tocar em BUSCAR)"];
+    AUTO_SOURCES.forEach(function(src){
+      lines.push("[Automática] " + src.name);
+      lines.push("  Consulta: " + src.queryText(current));
+      lines.push("  Link manual: " + src.manualUrl(current));
+    });
+    lines.push("");
+    lines.push("FONTES MANUAIS (abrir em um toque)");
     allSources().forEach(function(item){
       lines.push("[" + item.cat + "] " + item.source.name);
       lines.push("  Consulta: " + item.source.query);
@@ -839,7 +1435,34 @@
     lines.push("- Achei: " + m.found + " | Não achei: " + m.notfound +
       " | Não verifiquei: " + m.pending + " | Total de fontes: " + m.total);
     lines.push("");
-    lines.push("RESULTADO POR FONTE");
+    lines.push("VARREDURA AUTOMÁTICA (resultados dentro da página)");
+    var totals = autoTotals();
+    lines.push("- Placar: " + totals.exact + " aparições exatas em " + totals.sourcesWith +
+      " fontes automáticas (" + totals.done + " de " + totals.total + " consultadas" +
+      (totals.errors ? ", " + totals.errors + " com erro" : "") + ")");
+    AUTO_SOURCES.forEach(function(src){
+      var st = autoState[src.id] || { state: "pending" };
+      lines.push("");
+      lines.push("## " + src.name);
+      lines.push("    Consulta: " + src.queryText(current));
+      if (st.state === "error"){
+        lines.push("    [ERRO] Não consegui consultar automaticamente (" + (st.errorMsg || "falha") + ").");
+        lines.push("    Abrir manual: " + src.manualUrl(current));
+      } else if (st.state !== "done"){
+        lines.push("    [NÃO CONSULTADA] A varredura não terminou esta fonte.");
+      } else {
+        lines.push("    " + st.exact.length + " resultado(s) exato(s); " + st.rawTotal +
+          " item(ns) bruto(s), " + st.examined + " examinado(s), " + st.discarded +
+          " descartado(s) por não conterem o número exato.");
+        st.exact.forEach(function(item){
+          lines.push("    - " + item.title + (item.date ? " (" + formatDate(item.date) + ")" : ""));
+          if (item.snippet) lines.push("        " + (item.snippet.before + item.snippet.hit + item.snippet.after).replace(/\s+/g, " "));
+          if (item.url) lines.push("        " + item.url);
+        });
+      }
+    });
+    lines.push("");
+    lines.push("RESULTADO POR FONTE MANUAL");
     var lastCat = "";
     allSources().forEach(function(item){
       if (item.cat !== lastCat){ lines.push(""); lines.push("## " + item.cat); lastCat = item.cat; }
